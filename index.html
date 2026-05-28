@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad Experimental Virtual Sócrates, Platón y Aristóteles</title>
+    <style>
+        :root {
+            --oro: #c5a059;
+            --oro-oscuro: #9e7f43;
+            --azul-marino: #0f1c2c;
+            --azul-academico: #1e354f;
+            --blanco-marmol: #f9f8f3;
+            --gris-claro: #f0edf0;
+            --texto: #2c2c2c;
+            --verde-seguro: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Segoe UI', serif;
+        }
+
+        body {
+            background-color: var(--blanco-marmol);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* Barra de Navegación */
+        nav {
+            background-color: var(--azul-marino);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--oro);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            color: var(--blanco-marmol);
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav .logo span {
+            color: var(--oro);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            background: var(--oro);
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--oro-oscuro);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 28, 44, 0.85), rgba(30, 53, 79, 0.9)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1200') no-repeat center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--blanco-marmol);
+        }
+
+        .hero h1 span {
+            color: var(--oro);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-style: italic;
+        }
+
+        /* Contenedor General */
+        .container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Sección de Pilares Filosóficos */
+        .filosofos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .filosofo-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--oro);
+        }
+
+        .filosofo-card h3 {
+            color: var(--azul-marino);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .filosofo-card p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* Sección de Oferta Académica */
+        .oferta-titulo {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: var(--azul-marino);
+        }
+
+        .reticula-materias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .materia-box {
+            background: var(--azul-academico);
+            color: white;
+            padding: 2rem;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .materia-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .materia-box h4 {
+            color: var(--oro);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .materia-box p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Bloque del Sistema Adaptativo y Formulario */
+        .seccion-inscripcion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 850px) {
+            .seccion-inscripcion {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-seguridad h3 {
+            color: var(--azul-marino);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge-candado {
+            display: inline-flex;
+            align-items: center;
+            background: #e6f4ea;
+            color: var(--verde-seguro);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ventaja-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .ventaja-item strong {
+            color: var(--azul-academico);
+        }
+
+        /* Formulario */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"], input[type="email"], input[type="number"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--gris-claro);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: var(--blanco-marmol);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--oro);
+        }
+
+        .checkbox-group {
+            background: var(--blanco-marmol);
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--gris-claro);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            margin-right: 10px;
+            transform: scale(1.1);
+        }
+
+        .dinamico-alerta {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--oro-oscuro);
+            font-weight: bold;
+            min-height: 20px;
+        }
+
+        .btn-registrar {
+            background: var(--azul-marino);
+            color: white;
+            border: none;
+            border-bottom: 4px solid var(--oro);
+            padding: 1rem;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1rem;
+        }
+
+        .btn-registrar:hover {
+            background: var(--azul-academico);
+        }
+
+        /* Recibo / Certificado en pantalla */
+        .panel-resultado {
+            display: none;
+            margin-top: 3rem;
+            background: #fff;
+            border: 2px dashed var(--oro);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(197, 160, 89, 0.15);
+        }
+
+        .resultado-header {
+            text-align: center;
+            border-bottom: 2px solid var(--gris-claro);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .costo-tag {
+            background: #fff5e6;
+            color: #d35400;
+            border: 1px solid #fadbd8;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Botón de Referencia Automatizado a Gemini con Mensaje Integrado */
+        .btn-gemini {
+            display: block;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+            transition: all 0.3s ease;
+            border-bottom: 4px solid var(--oro);
+        }
+
+        .btn-gemini:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.5);
+            background: linear-gradient(135deg, #155cb4, #1a73e8);
+        }
+
+        footer {
+            background: var(--azul-marino);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 5rem;
+            border-top: 4px solid var(--oro);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="logo">UNIVERSIDAD <span>SPA</span></div>
+        <a href="#inscripcion">Inscribirme Aquí</a>
+    </nav>
+
+    <!-- Héroe -->
+    <section class="hero">
+        <h1>Universidad Experimental Virtual<br><span>Sócrates, Platón y Aristóteles</span></h1>
+        <p>"La educación es el encendido de una llama, no el llenado de un recipiente". Explora el conocimiento clásico mediante un entorno tecnológico seguro y adaptado perfectamente a tu ritmo biológico y cronológico.</p>
+    </section>
+
+    <div class="container">
+
+        <!-- Sección de Mentores Históricos -->
+        <div class="filosofos">
+            <div class="filosofo-card">
+                <h3>Método Socrático</h3>
+                <p>Orientado a la mayéutica. Cuestiona, analiza y descubre la verdad latente en tu mente mediante debates guiados por algoritmos adaptativos.</p>
+            </div>
+            <div class="filosofo-card">
+                <h3>Idealismo de Platón</h3>
+                <p>Diseño curricular estructurado de forma ascendente, elevando tu conocimiento desde el plano básico hasta las ideas analíticas más complejas.</p>
+            </div>
+            <div class="filosofo-card">
+                <h3>Pragmatismo Aristotélico</h3>
+                <p>Aplicación de la lógica formal, las artes y la psicología a la vida práctica actual a través de talleres modulares cien por ciento virtuales.</p>
+            </div>
+        </div>
+
+        <!-- Catálogo de Materias Requeridas -->
+        <h2 class="oferta-titulo">Cátedras Disponibles para su Plan Único</h2>
+        <div class="reticula-materias">
+            <div class="materia-box">
+                <h4>Filosofía Antigua</h4>
+                <p>Estudio riguroso de los pensadores presocráticos, el auge de Atenas y las escuelas helenísticas clásicas.</p>
+            </div>
+            <div class="materia-box">
+                <h4>Antropología</h4>
+                <p>Comprensión del ser humano, sus mitos, su evolución cultural y las estructuras sociales a través de la historia.</p>
+            </div>
+            <div class="materia-box">
+                <h4>Psicología Básica</h4>
+                <p>Programa pre-universitario esencial enfocado en los procesos mentales, la conducta y las bases de la psique humana.</p>
+            </div>
+            <div class="materia-box">
+                <h4>Conocimiento en Artes</h4>
+                <p>Apreciación estética, historia del arte clásico y contemporáneo, y el desarrollo de la sensibilidad creativa.</p>
+            </div>
+        </div>
+
+        <!-- Zona Interactiva de Matrícula Seguro -->
+        <section class="seccion-inscripcion" id="inscripcion">
+            <div class="info-seguridad">
+                <div class="badge-candado">🔒 SISTEMA VIRTUAL SEGURO</div>
+                <h3>Diseña tu Plan de Estudios Personalizado</h3>
+                <p class="ventaja-item">Nuestra plataforma cuenta con protocolos de <strong>cifrado de extremo a extremo</strong>. Tus datos confidenciales de identidad y trayectoria se procesan de manera blindada.</p>
+                <p class="ventaja-item"><strong>Adaptación por edad:</strong> Al ingresar tu edad, la plataforma calculará automáticamente la densidad de horas de lectura y el enfoque pedagógico ideal para tu grupo generacional.</p>
+                <p class="ventaja-item"><strong>Egreso Certificado:</strong> Al finalizar la carrera, se emitirá un certificado académico verificado con un costo único de 700 bolívares.</p>
+            </div>
+
+            <div>
+                <form id="registroForm" onsubmit="procesarFormulario(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre y Apellidos</label>
+                        <input type="text" id="nombre" required placeholder="Ej. Alejandro Magno">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico Institucional</label>
+                        <input type="email" id="email" required placeholder="tu@correo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edad">Edad Cronológica</label>
+                        <input type="number" id="edad" min="16" max="99" required placeholder="Ej. 25" oninput="calcularEnfoqueEdad()">
+                        <div id="alertaEdad" class="dinamico-alerta"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Selecciona las Áreas Académicas a Cursar:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item"><input type="checkbox" value="Filosofía Antigua" class="materia-chk"> Filosofía Antigua</label>
+                            <label class="checkbox-item"><input type="checkbox" value="Antropología" class="materia-chk"> Antropología</label>
+                            <label class="checkbox-item"><input type="checkbox" value="Pre-universitario de Psicología Básica" class="materia-chk"> Pre-universitario de Psicología Básica</label>
+                            <label class="checkbox-item"><input type="checkbox" value="Conocimiento en Artes" class="materia-chk"> Conocimiento en Artes</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-registrar">Procesar Inscripción Segura</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Bloque de Salida Dinámica (Comprobante Seguro) -->
+        <section class="panel-resultado" id="resultadoInscripcion">
+            <div class="resultado-header">
+                <h3 style="color: var(--azul-marino);">Matrícula Procesada de Forma Exitosa</h3>
+                <p style="color: var(--verde-seguro); font-weight: bold; font-size: 0.9rem;">Registro Cifrado Bajo Código: <span id="tokenSeguridad"></span></p>
+            </div>
+            <div>
+                <p><strong>Estudiante Admitido:</strong> <span id="resNombre"></span></p>
+                <p><strong>Ruta Curricular:</strong> <span id="resRuta"></span></p>
+                <p><strong>Materias Integradas a su Aula Virtual:</strong></p>
+                <ul id="resMaterias" style="padding-left: 2rem; margin: 0.5rem 0; color: var(--azul-academico); font-weight: bold;"></ul>
+                <p style="font-size: 0.9rem; color: #555; margin-top: 1rem;">Usted ha ingresado formalmente a la Universidad Experimental Virtual SPA. Proceda a activar sus horarios y estrategias académicas.</p>
+            </div>
+            
+            <div class="costo-tag">
+                Costo Total del Certificado de Graduación: 700 BS.
+            </div>
+
+            <!-- BOTÓN QUE CONECTA DIRECTAMENTE CON EL TEXTO PRECONFIGURADO PARA EL PROFESOR GEMINI -->
+            <a href="https://gemini.google.com/?q=Hola,%20me%20acabo%20de%20inscribir%20en%20la%20Universidad%20Experimental%20Virtual%20S%C3%B3crates,%20Plat%C3%B3n%20y%20Arist%C3%B3teles.%20Vengo%20a%20que%20me%20asignes%20mis%20horarios,%20materias%20y%20estrategias%20de%20estudio." target="_blank" class="btn-gemini">
+                ✨ Entrar al Aula Virtual (Iniciar Tutoría con Gemini)
+            </a>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Universidad Experimental Virtual Sócrates, Platón y Aristóteles.</p>
+        <p style="opacity: 0.7; font-size: 0.8rem; margin-top: 0.5rem;">Infraestructura de red académica protegida y validada.</p>
+    </footer>
+
+    <script>
+        // Lógica para adaptar el plan según la edad ingresada
+        function calcularEnfoqueEdad() {
+            const edad = document.getElementById('edad').value;
+            const alerta = document.getElementById('alertaEdad');
+
+            if (!edad) {
+                alerta.innerText = "";
+                return;
+            }
+
+            if (edad >= 16 && edad <= 23) {
+                alerta.innerText = "🏛️ Plan Juvenil/Pre-U: Enfoque metodológico guiado para transiciones académicas fluidas.";
+            } else if (edad >= 24 && edad <= 45) {
+                alerta.innerText = "🏛️ Plan de Desarrollo Profesional: Mayor carga analítica aplicada a la resolución contemporánea.";
+            } else {
+                alerta.innerText = "🏛️ Plan Sabiduría Mayor: Flexibilidad horaria expandida y énfasis en debates hermenéuticos.";
+            }
+        }
+
+        // Lógica para enviar la inscripción y renderizar el certificado seguro
+        function procesarFormulario(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value;
+            const edad = document.getElementById('edad').value;
+            const checkboxes = document.querySelectorAll('.materia-chk:checked');
+
+            if (checkboxes.length === 0) {
+                alert("Por favor, seleccione al menos un área de estudio para estructurar su plan.");
+                return;
+            }
+
+            // Crear lista de asignaturas seleccionadas
+            const listaAsignaturas = [];
+            checkboxes.forEach(chk => listaAsignaturas.push(chk.value));
+
+            // Determinar categoría pedagógica
+            let rutaAsignada = "";
+            if (edad <= 23) rutaAsignada = "Ruta Académica Inicial Adaptada";
+            else if (edad <= 45) rutaAsignada = "Ruta Curricular Crítica y Profesional Adaptada";
+            else rutaAsignada = "Ruta de Alta Especialización y Sabiduría Adaptada";
+
+            // Generador de clave token seguro ficticio
+            const token = "SECURE-SPA-" + Math.floor(100000 + Math.random() * 900000);
+
+            // Inyectar datos en la interfaz
+            document.getElementById('resNombre').innerText = nombre;
+            document.getElementById('resRuta').innerText = rutaAsignada;
+            document.getElementById('tokenSeguridad').innerText = token;
+
+            const ulMaterias = document.getElementById('resMaterias');
+            ulMaterias.innerHTML = "";
+            listaAsignaturas.forEach(mat => {
+                const li = document.createElement('li');
+                li.innerText = mat;
+                ulMaterias.appendChild(li);
+            });
+
+            // Mostrar el panel dinámico con scroll fluido
+            const panel = document.getElementById('resultadoInscripcion');
+            panel.style.display = "block";
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
